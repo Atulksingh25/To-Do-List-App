@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+    ul { list-style-type: none; padding: 0; }
+    li {
+      background: #eee;
+      padding: 10px;
+      margin: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button id="addBtn">Add</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    const addBtn = document.getElementById('addBtn');
+    const taskList = document.getElementById('taskList');
+    const input = document.getElementById('taskInput');
+
+    addBtn.addEventListener('click', () => {
+      const task = input.value.trim();
+      if (task === '') return; // empty task add mat karo
+
+      const li = document.createElement('li');
+      li.textContent = task;
+
+      const delBtn = document.createElement('button');
+      delBtn.textContent = '❌';
+      delBtn.onclick = () => li.remove();
+
+      li.appendChild(delBtn);
+      taskList.appendChild(li);
+      input.value = ''; // input clear karna
+    });
+  </script>
+</body>
+</html>
